@@ -19,7 +19,7 @@
 
     <div class="card">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: November 7, 2026</p>
+      <p class="updated">Last updated: December 12, 2026</p>
 
       <h2 style="margin-top: 0;">What this app stores</h2>
       <p>Pawtine stores the information you enter about your pets: names, species, breed, weight history, daily routines, treatment and vaccination schedules, symptoms, digestive health logs, milestones, expenses, breeder/litter records if you use Breeder Mode, and any documents or photos you attach (e.g. vaccination certificates). By default, all of this lives only on your device, in local app storage. Nothing is sent anywhere unless you sign in to back up your data (below), which is entirely optional.</p>
@@ -31,7 +31,10 @@
       <p>If you choose to import walks or runs from Apple Health, the app reads that workout data (distance, duration, date) from Health, with your explicit permission, to log it as pet activity. The app never writes anything back to Health, and never uses Health data for advertising or shares it with data brokers. This data is then stored the same way as anything else you log: locally, and in your cloud backup if you're signed in.</p>
 
       <h2>Food scanner lookups</h2>
-      <p>Scanning a barcode sends only the barcode number (no personal information) to Open Food Facts/Open Pet Food Facts and, as a fallback, UPCitemdb, to look up the product. If none of them has the product's ingredients, that barcode number (again, nothing about you or your device) is also saved to our own database, so we know which products to add first. Scanning or photographing an ingredients label is processed entirely on your device (on-device text recognition); that photo is never uploaded anywhere.</p>
+      <p>Typing a food name checks it against our food list on your device; nothing is sent. Scanning a barcode sends only the barcode number (no personal information) to Open Food Facts/Open Pet Food Facts and, as a fallback, UPCitemdb, to look up the product. If none of them has the product's ingredients, that barcode number (again, nothing about you or your device) is also saved to our own database, so we know which products to add first.</p>
+
+      <h2>AI photo checks (optional)</h2>
+      <p>If you're signed in and you allow it, photos you take or choose for a food check, and photos of an ingredient label for a product we couldn't find, are sent through our server (Supabase) to Anthropic, which runs the Claude AI model, to name the foods in the photo or copy the ingredient list. We don't store these photos. Anthropic processes them on our behalf, does not use them to train its models, and deletes them within 30 days (longer only if its automated systems flag content as breaking its usage policy). When the AI names a food that isn't in our list, the food's name (for example "jackfruit") and the AI's answer are kept in a shared table, with no account or personal details, so the next person gets the same answer and we know which foods to review. We count how many photo checks your account uses each day to apply the daily limits. You can turn AI photo checks off at any time in Settings &gt; General. Without them, label photos are read on your device with on-device text recognition and never uploaded, and you can still type any food. With Pawtine Plus, the foods you check and their verdicts are saved to your pet's history and stored like the rest of your pet data (locally, and in your cloud backup if you're signed in).</p>
 
       <h2>Subscriptions and purchases</h2>
       <p>Pawtine Plus is an auto-renewing subscription processed by Apple, using RevenueCat to manage and verify your purchase. We never see or store your payment details. RevenueCat receives information necessary to process and verify your purchase, such as your anonymous purchase/device identifiers and subscription status, not your name, email, or pet data. Billing, refunds, and subscription management are all handled through your Apple ID account settings.</p>
@@ -52,10 +55,10 @@
       <p>If you use Contact Support or Report a Bug, the name, email, and message you submit (and, for bug reports, your app version and device details) are sent to our form provider, Formspree, which delivers them to us by email. This is only used to respond to you, never for marketing.</p>
 
       <h2>Where your data is processed</h2>
-      <p>Our service providers (Supabase, RevenueCat, Sentry, Formspree, and Apple) may process data on servers located outside Australia. Each is bound by its own privacy and security practices as a data processor acting on our instructions, and none of them are permitted to use your data for their own purposes.</p>
+      <p>Our service providers (Supabase, Anthropic, RevenueCat, Sentry, Formspree, and Apple) may process data on servers located outside Australia. Each is bound by its own privacy and security practices as a data processor acting on our instructions, and none of them are permitted to use your data for their own purposes.</p>
 
       <h2>How long we keep your data</h2>
-      <p>Local data stays on your device until you delete it or uninstall the app. Cloud-backed data is kept for as long as your account exists, and is removed when you delete your data or account (see below). Crash reports in Sentry and form submissions in Formspree follow those providers' own standard retention periods, typically 90 days, and are not linked back to your account.</p>
+      <p>Local data stays on your device until you delete it or uninstall the app. Cloud-backed data is kept for as long as your account exists, and is removed when you delete your data or account (see below). Crash reports in Sentry and form submissions in Formspree follow those providers' own standard retention periods, typically 90 days, and are not linked back to your account. Photos sent for an AI photo check are deleted by Anthropic within 30 days, as described above.</p>
 
       <h2>Your rights over your data</h2>
       <p>Wherever you are, you can access, export, or correct your data at any time directly in the app (Settings &gt; Back Up &amp; Restore), and delete it from Settings &gt; Account settings. If data protection law in your region (such as the EU/UK GDPR or California's CCPA/CPRA) gives you additional rights, you can exercise them the same way, or by contacting us (below). We do not sell personal data and do not need a separate "do not sell" process.</p>
